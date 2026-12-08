@@ -1,0 +1,534 @@
+% =====================================================================
+% PhysioDKS-IncepSE: verified reference list (drop-in replacement for mybibfile.bib)
+% - Every key used in the slides is kept with the same name.
+% - doi / url added so every entry can be opened and checked.
+% - [REPO]  = PDF already in the XAI_Cardio_Research repository
+% - [NEW]   = foundational paper for a component we used; not in the repo yet
+% =====================================================================
+
+% ============================ 1. DATASETS =============================
+% [REPO] base paper/PTBXL dataset.pdf
+@article{wagner2020ptbxl,
+  author  = {Wagner, Patrick and Strodthoff, Nils and Bousseljot, Ralf-Dieter and Kreiseler, Dieter and Lunze, Fatima I. and Samek, Wojciech and Schaeffter, Tobias},
+  title   = {{PTB-XL}, a large publicly available electrocardiography dataset},
+  journal = {Scientific Data},
+  volume  = {7},
+  pages   = {154},
+  year    = {2020},
+  doi     = {10.1038/s41597-020-0495-6}
+}
+
+% [NEW] PhysioNet data citation for the PTB-XL files you downloaded (v1.0.3)
+@misc{wagner2022ptbxlphysionet,
+  author       = {Wagner, Patrick and Strodthoff, Nils and Bousseljot, Ralf-Dieter and Samek, Wojciech and Schaeffter, Tobias},
+  title        = {{PTB-XL}, a large publicly available electrocardiography dataset (version 1.0.3)},
+  howpublished = {PhysioNet},
+  year         = {2022},
+  doi          = {10.13026/kfzx-aw45}
+}
+
+% [REPO] base paper/PTBXL+.pdf
+@article{strodthoff2023ptbxlplus,
+  author  = {Strodthoff, Nils and Mehari, Temesgen and Nagel, Claudia and others},
+  title   = {{PTB-XL+}, a comprehensive electrocardiographic feature dataset},
+  journal = {Scientific Data},
+  volume  = {10},
+  pages   = {279},
+  year    = {2023},
+  doi     = {10.1038/s41597-023-02153-8}
+}
+
+% [REPO] base paper/12 lead ECG database ... (Shaoxing Chapman DB).pdf  -- original 10,646-patient subset
+@article{zheng2020chapman,
+  author  = {Zheng, Jianwei and Zhang, Jianming and Danioko, Sidy and Yao, Hai and Guo, Hangyuan and Rakovski, Cyril},
+  title   = {A 12-lead electrocardiogram database for arrhythmia research covering more than 10,000 patients},
+  journal = {Scientific Data},
+  volume  = {7},
+  pages   = {48},
+  year    = {2020},
+  doi     = {10.1038/s41597-020-0386-x}
+}
+
+% [NEW] THE 45,152-ECG Chapman-Shaoxing + Ningbo release that the notebook actually loads (WFDBRecords, SNOMED-CT #Dx)
+@misc{zheng2022chapmanningbo,
+  author       = {Zheng, Jianwei and Guo, Hangyuan and Chu, Huimin},
+  title        = {A large scale 12-lead electrocardiogram database for arrhythmia study (version 1.0.0)},
+  howpublished = {PhysioNet},
+  year         = {2022},
+  doi          = {10.13026/wgex-er52},
+  url          = {https://physionet.org/content/ecg-arrhythmia/1.0.0/}
+}
+
+% [NEW] Required citation whenever PhysioNet data is used
+@article{goldberger2000physionet,
+  author  = {Goldberger, Ary L. and Amaral, Luis A. N. and Glass, Leon and Hausdorff, Jeffrey M. and Ivanov, Plamen Ch. and Mark, Roger G. and Mietus, Joseph E. and Moody, George B. and Peng, Chung-Kang and Stanley, H. Eugene},
+  title   = {{PhysioBank, PhysioToolkit, and PhysioNet}: Components of a New Research Resource for Complex Physiologic Signals},
+  journal = {Circulation},
+  volume  = {101},
+  number  = {23},
+  pages   = {e215--e220},
+  year    = {2000},
+  doi     = {10.1161/01.CIR.101.23.e215}
+}
+
+% [REPO] base paper/Issues in automated classification ... .pdf
+@article{reyna2022issues,
+  author  = {Reyna, Matthew A. and Sadr, Nadi and Perez Alday, Erick A. and Gu, Annie and Shah, Amit J. and Robichaux, Chad and Rad, Ali Bahrami and Elola, Andoni and Seyedi, Salman and Ansari, Sardar and Ghanbari, Hamid and Li, Qiao and Sharma, Ashish and Clifford, Gari D.},
+  title   = {Issues in the automated classification of multilead {ECGs} using heterogeneous labels and populations},
+  journal = {Physiological Measurement},
+  volume  = {43},
+  number  = {8},
+  pages   = {084001},
+  year    = {2022},
+  doi     = {10.1088/1361-6579/ac79fd}
+}
+
+% [NEW] Challenge paper that defines the scored SNOMED-CT classes / equivalent-class mapping
+@inproceedings{reyna2021willtwodo,
+  author    = {Reyna, Matthew A. and Sadr, Nadi and Perez Alday, Erick A. and Gu, Annie and Shah, Amit J. and Robichaux, Chad and Rad, Ali Bahrami and Elola, Andoni and Seyedi, Salman and Ansari, Sardar and Ghanbari, Hamid and Li, Qiao and Sharma, Ashish and Clifford, Gari D.},
+  title     = {Will Two Do? Varying Dimensions in Electrocardiography: The {PhysioNet/Computing in Cardiology Challenge} 2021},
+  booktitle = {Computing in Cardiology},
+  volume    = {48},
+  pages     = {1--4},
+  year      = {2021},
+  doi       = {10.23919/CinC53138.2021.9662687}
+}
+
+% ===================== 2. BENCHMARKS AND ECG BASELINES ================
+% [REPO] base paper/Deep_Learning_for_ECG_Analysis_Benchmarks_and_Insights_from_PTB-XL.pdf
+@article{strodthoff2021benchmark,
+  author  = {Strodthoff, Nils and Wagner, Patrick and Schaeffter, Tobias and Samek, Wojciech},
+  title   = {Deep Learning for {ECG} Analysis: Benchmarks and Insights from {PTB-XL}},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  volume  = {25},
+  number  = {5},
+  pages   = {1519--1528},
+  year    = {2021},
+  doi     = {10.1109/JBHI.2020.3022989}
+}
+
+% [NEW] 1D ResNet for single-lead ECG arrhythmia (precedent for the ResNet1D baseline)
+@article{hannun2019cardiologist,
+  author  = {Hannun, Awni Y. and Rajpurkar, Pranav and Haghpanahi, Masoumeh and Tison, Geoffrey H. and Bourn, Codie and Turakhia, Mintu P. and Ng, Andrew Y.},
+  title   = {Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network},
+  journal = {Nature Medicine},
+  volume  = {25},
+  number  = {1},
+  pages   = {65--69},
+  year    = {2019},
+  doi     = {10.1038/s41591-018-0268-3}
+}
+
+% [NEW] 1D ResNet for 12-lead ECG (closest precedent for our ResNet1D)
+@article{ribeiro2020automatic,
+  author  = {Ribeiro, Ant{\^o}nio H. and Ribeiro, Manoel Horta and Paix{\~a}o, Gabriela M. M. and Oliveira, Derick M. and Gomes, Paulo R. and Canazart, J{\'e}ssica A. and Ferreira, Milton P. S. and Andersson, Carl R. and Macfarlane, Peter W. and Meira Jr., Wagner and Sch{\"o}n, Thomas B. and Ribeiro, Antonio Luiz P.},
+  title   = {Automatic diagnosis of the 12-lead {ECG} using a deep neural network},
+  journal = {Nature Communications},
+  volume  = {11},
+  pages   = {1760},
+  year    = {2020},
+  doi     = {10.1038/s41467-020-15432-4}
+}
+
+% ===================== 3. MODEL BUILDING BLOCKS =======================
+% [NEW]
+@inproceedings{he2016resnet,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for Image Recognition},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {770--778},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.90}
+}
+
+% [REPO] research/CNN_Model/Inception time.pdf
+@article{ismailfawaz2020inceptiontime,
+  author  = {Ismail Fawaz, Hassan and Lucas, Benjamin and Forestier, Germain and Pelletier, Charlotte and Schmidt, Daniel F. and Weber, Jonathan and Webb, Geoffrey I. and Idoumghar, Lhassane and Muller, Pierre-Alain and Petitjean, Fran{\c{c}}ois},
+  title   = {{InceptionTime}: Finding {AlexNet} for Time Series Classification},
+  journal = {Data Mining and Knowledge Discovery},
+  volume  = {34},
+  number  = {6},
+  pages   = {1936--1962},
+  year    = {2020},
+  doi     = {10.1007/s10618-020-00710-y}
+}
+
+% [REPO] research/CNN_Model/Squuex and excite.pdf  (arXiv:1709.01507, journal version)
+@article{hu2020senet,
+  author  = {Hu, Jie and Shen, Li and Albanie, Samuel and Sun, Gang and Wu, Enhua},
+  title   = {Squeeze-and-Excitation Networks},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {42},
+  number  = {8},
+  pages   = {2011--2023},
+  year    = {2020},
+  doi     = {10.1109/TPAMI.2019.2913372}
+}
+
+% [NEW] The IncepSE paper (InceptionTime + SE on PTB-XL). Check the exact author list on the arXiv page before final submission.
+@inproceedings{cao2023incepse,
+  author    = {Cao, Tue Minh and others},
+  title     = {{IncepSE}: Leveraging {InceptionTime}'s Performance with Squeeze and Excitation Mechanism in {ECG} Analysis},
+  booktitle = {Proceedings of the 12th International Symposium on Information and Communication Technology (SOICT)},
+  publisher = {ACM},
+  year      = {2023},
+  doi       = {10.1145/3628797.3628987},
+  url       = {https://arxiv.org/abs/2312.09445}
+}
+
+% [NEW] Selective-kernel softmax over parallel kernels -> our DKS gate
+@inproceedings{li2019sknet,
+  author    = {Li, Xiang and Wang, Wenhai and Hu, Xiaolin and Yang, Jian},
+  title     = {Selective Kernel Networks},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {510--519},
+  year      = {2019},
+  doi       = {10.1109/CVPR.2019.00060},
+  url       = {https://arxiv.org/abs/1903.06586}
+}
+
+% [NEW] Mean + standard-deviation ("style") squeeze -> our 'avgstd' SE squeeze
+@inproceedings{lee2019srm,
+  author    = {Lee, HyunJae and Kim, Hyo-Eun and Nam, Hyeonseob},
+  title     = {{SRM}: A Style-Based Recalibration Module for Convolutional Neural Networks},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2019},
+  url       = {https://arxiv.org/abs/1903.10829}
+}
+
+% [NEW] Per-sample, per-channel normalization -> our InstanceNorm1d
+@misc{ulyanov2016instancenorm,
+  author       = {Ulyanov, Dmitry and Vedaldi, Andrea and Lempitsky, Victor},
+  title        = {Instance Normalization: The Missing Ingredient for Fast Stylization},
+  howpublished = {arXiv:1607.08022},
+  year         = {2016},
+  url          = {https://arxiv.org/abs/1607.08022}
+}
+
+% [NEW] InstanceNorm improves cross-domain generalization (justifies IN against hospital shift)
+@inproceedings{pan2018ibnnet,
+  author    = {Pan, Xingang and Luo, Ping and Shi, Jianping and Tang, Xiaoou},
+  title     = {Two at Once: Enhancing Learning and Generalization Capacities via {IBN-Net}},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1807.09441}
+}
+
+% [NEW] LayerNorm on the DKS / Lead-SE energy descriptor
+@misc{ba2016layernorm,
+  author       = {Ba, Jimmy Lei and Kiros, Jamie Ryan and Hinton, Geoffrey E.},
+  title        = {Layer Normalization},
+  howpublished = {arXiv:1607.06450},
+  year         = {2016},
+  url          = {https://arxiv.org/abs/1607.06450}
+}
+
+% [NEW] Wavelet (derivative-of-smoothing-function) ECG delineation -> rationale for Gaussian-derivative kernel init
+@article{martinez2004wavelet,
+  author  = {Mart{\'i}nez, Juan Pablo and Almeida, Rute and Olmos, Salvador and Rocha, Ana Paula and Laguna, Pablo},
+  title   = {A Wavelet-Based {ECG} Delineator: Evaluation on Standard Databases},
+  journal = {IEEE Transactions on Biomedical Engineering},
+  volume  = {51},
+  number  = {4},
+  pages   = {570--581},
+  year    = {2004},
+  doi     = {10.1109/TBME.2003.821031}
+}
+
+% ===================== 4. PREPROCESSING / SIGNAL PROCESSING ===========
+% [NEW] Butterworth filter (4th order, 0.5-40 Hz)
+@article{butterworth1930filter,
+  author  = {Butterworth, Stephen},
+  title   = {On the Theory of Filter Amplifiers},
+  journal = {Wireless Engineer},
+  volume  = {7},
+  pages   = {536--541},
+  year    = {1930}
+}
+
+% [NEW] Forward-backward (zero-phase) filtering, as in scipy.signal.sosfiltfilt
+@article{gustafsson1996filtfilt,
+  author  = {Gustafsson, Fredrik},
+  title   = {Determining the Initial States in Forward-Backward Filtering},
+  journal = {IEEE Transactions on Signal Processing},
+  volume  = {44},
+  number  = {4},
+  pages   = {988--992},
+  year    = {1996},
+  doi     = {10.1109/78.492552}
+}
+
+% [NEW] Software: scipy.signal.resample / butter / sosfiltfilt / find_peaks, scipy.stats.wilcoxon
+@article{virtanen2020scipy,
+  author  = {Virtanen, Pauli and Gommers, Ralf and Oliphant, Travis E. and others},
+  title   = {{SciPy} 1.0: Fundamental Algorithms for Scientific Computing in {Python}},
+  journal = {Nature Methods},
+  volume  = {17},
+  pages   = {261--272},
+  year    = {2020},
+  doi     = {10.1038/s41592-019-0686-2}
+}
+
+% [NEW] R-peak detector in the saliency metric is a slope-energy envelope "Pan-Tompkins-lite"
+@article{pan1985qrs,
+  author  = {Pan, Jiapu and Tompkins, Willis J.},
+  title   = {A Real-Time {QRS} Detection Algorithm},
+  journal = {IEEE Transactions on Biomedical Engineering},
+  volume  = {BME-32},
+  number  = {3},
+  pages   = {230--236},
+  year    = {1985},
+  doi     = {10.1109/TBME.1985.325532}
+}
+
+% ===================== 5. TRAINING ====================================
+% [NEW]
+@inproceedings{loshchilov2019adamw,
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  title     = {Decoupled Weight Decay Regularization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019},
+  url       = {https://arxiv.org/abs/1711.05101}
+}
+
+% [NEW] One-cycle learning-rate policy (OneCycleLR)
+@inproceedings{smith2019superconvergence,
+  author    = {Smith, Leslie N. and Topin, Nicholay},
+  title     = {Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates},
+  booktitle = {Artificial Intelligence and Machine Learning for Multi-Domain Operations Applications, Proc. SPIE 11006},
+  pages     = {1100612},
+  year      = {2019},
+  doi       = {10.1117/12.2520589},
+  url       = {https://arxiv.org/abs/1708.07120}
+}
+
+% [NEW] Automatic mixed precision (AMP)
+@inproceedings{micikevicius2018mixed,
+  author    = {Micikevicius, Paulius and Narang, Sharan and Alben, Jonah and Diamos, Gregory and Elsen, Erich and Garcia, David and Ginsburg, Boris and Houston, Michael and Kuchaiev, Oleksii and Venkatesh, Ganesh and Wu, Hao},
+  title     = {Mixed Precision Training},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1710.03740}
+}
+
+% [NEW] Gradient-norm clipping (max norm 1.0)
+@inproceedings{pascanu2013difficulty,
+  author    = {Pascanu, Razvan and Mikolov, Tomas and Bengio, Yoshua},
+  title     = {On the Difficulty of Training Recurrent Neural Networks},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {1310--1318},
+  year      = {2013},
+  url       = {https://arxiv.org/abs/1211.5063}
+}
+
+% [NEW] Framework
+@inproceedings{paszke2019pytorch,
+  author    = {Paszke, Adam and Gross, Sam and Massa, Francisco and others},
+  title     = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {32},
+  year      = {2019},
+  url       = {https://arxiv.org/abs/1912.01703}
+}
+
+% [NEW] Optional losses in the notebook (loss_name = 'focal' | 'asl'); the reported run used BCE
+@inproceedings{lin2017focal,
+  author    = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
+  title     = {Focal Loss for Dense Object Detection},
+  booktitle = {IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {2980--2988},
+  year      = {2017},
+  doi       = {10.1109/ICCV.2017.324}
+}
+
+@inproceedings{ridnik2021asl,
+  author    = {Ridnik, Tal and Ben-Baruch, Emanuel and Zamir, Nadav and Noy, Asaf and Friedman, Itamar and Protter, Matan and Zelnik-Manor, Lihi},
+  title     = {Asymmetric Loss for Multi-Label Classification},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {82--91},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2009.14119}
+}
+
+% ===================== 6. EVALUATION AND STATISTICS ===================
+% [NEW] ROC AUC
+@article{hanley1982auc,
+  author  = {Hanley, James A. and McNeil, Barbara J.},
+  title   = {The Meaning and Use of the Area under a Receiver Operating Characteristic ({ROC}) Curve},
+  journal = {Radiology},
+  volume  = {143},
+  number  = {1},
+  pages   = {29--36},
+  year    = {1982},
+  doi     = {10.1148/radiology.143.1.7063747}
+}
+
+% [NEW] Paired bootstrap confidence intervals and p-values
+@book{efron1994bootstrap,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall/CRC},
+  year      = {1994},
+  doi       = {10.1201/9780429246593}
+}
+
+% [NEW] Wilcoxon signed-rank test (saliency / QRS-enrichment p-values)
+@article{wilcoxon1945,
+  author  = {Wilcoxon, Frank},
+  title   = {Individual Comparisons by Ranking Methods},
+  journal = {Biometrics Bulletin},
+  volume  = {1},
+  number  = {6},
+  pages   = {80--83},
+  year    = {1945},
+  doi     = {10.2307/3001968}
+}
+
+% ===================== 7. EXPLAINABILITY ==============================
+% [NEW]
+@inproceedings{selvaraju2017gradcam,
+  author    = {Selvaraju, Ramprasaath R. and Cogswell, Michael and Das, Abhishek and Vedantam, Ramakrishna and Parikh, Devi and Batra, Dhruv},
+  title     = {{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization},
+  booktitle = {IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {618--626},
+  year      = {2017},
+  doi       = {10.1109/ICCV.2017.74}
+}
+
+% [REPO] research/CNN_Model/Graph based ECG.pdf
+@article{maurer2026xgnn4mi,
+  author  = {Maurer, Miriam Cindy and others},
+  title   = {{xGNN4MI}: explainability of graph neural networks in 12-lead electrocardiography for cardiovascular disease classification},
+  journal = {npj Digital Medicine},
+  year    = {2026},
+  doi     = {10.1038/s41746-026-02367-1}
+}
+
+% ===================== 8. RELATED PTB-XL STUDIES (from the repo) ======
+% [REPO] research/2103.12676v2.pdf and research/1-s2.0-S0010482521009082-main.pdf
+@article{mehari2022ssl,
+  author  = {Mehari, Temesgen and Strodthoff, Nils},
+  title   = {Self-supervised representation learning from 12-lead {ECG} data},
+  journal = {Computers in Biology and Medicine},
+  volume  = {141},
+  pages   = {105114},
+  year    = {2022},
+  doi     = {10.1016/j.compbiomed.2021.105114}
+}
+
+% [REPO] research/MTECG.pdf
+@misc{zhou2024mtecg,
+  author       = {Zhou, Ya and Diao, Xiaolin and Huo, Yanni and Liu, Yang and Fan, Xiaohan and Zhao, Wei},
+  title        = {Masked Transformer for Electrocardiogram Classification},
+  howpublished = {arXiv:2309.07136},
+  year         = {2024},
+  url          = {https://arxiv.org/abs/2309.07136}
+}
+
+% [REPO] research/Deep Learning Techniques ... R-Peak Detection ... .pdf
+@article{smigiel2021rpeak,
+  author  = {{\'S}migiel, Sandra and Pa{\l}czy{\'n}ski, Krzysztof and Ledzi{\'n}ski, Damian},
+  title   = {Deep Learning Techniques in the Classification of {ECG} Signals Using {R}-Peak Detection Based on the {PTB-XL} Dataset},
+  journal = {Sensors},
+  volume  = {21},
+  number  = {24},
+  pages   = {8174},
+  year    = {2021},
+  doi     = {10.3390/s21248174}
+}
+
+% [REPO] research/CNN-FWS (PTBXL).pdf
+@article{zhu2022cnnfws,
+  author  = {Zhu, Junjiang and Lv, Jintao and Kong, Dongdong},
+  title   = {{CNN-FWS}: A Model for the Diagnosis of Normal and Abnormal {ECG} with Feature Adaptive},
+  journal = {Entropy},
+  volume  = {24},
+  number  = {4},
+  pages   = {471},
+  year    = {2022},
+  doi     = {10.3390/e24040471}
+}
+
+% [REPO] research/ECG Lens.pdf -- no DOI/arXiv found in the PDF: student report, avoid citing as peer-reviewed evidence
+@misc{garg2024ecglens,
+  author       = {Garg, Saloni and Jadia, Ukant and others},
+  title        = {{ECG-Lens}: Benchmarking {ML} \& {DL} Models on {PTB-XL} Dataset},
+  howpublished = {The LNM Institute of Information Technology, Jaipur}
+}
+
+% [REPO] research/Multilabel 12 lead ECG classification.pdf
+@misc{mert2026multilabel,
+  author       = {Mert, Yunus Emre and Akdo{\u{g}}an, Ece and {\"U}vet, H{\"u}seyin},
+  title        = {Multi-Label 12-Lead {ECG} Classification on the {PTB-XL} Dataset: A Comparative Evaluation of Deep Learning Architectures and Heterogeneous Ensemble Approaches},
+  howpublished = {arXiv:2609.12803},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2609.12803}
+}
+
+% [REPO] research/Multi-Model_Comparison_of_Deep_and_Classical_Archi.pdf (medRxiv preprint, not peer reviewed)
+@misc{bhatt2026multimodel,
+  author       = {Bhatt and others},
+  title        = {Multi-Model Comparison of Deep and Classical Architectures for {ECG} Diagnostic Superclass Classification on {PTB-XL}},
+  howpublished = {medRxiv preprint},
+  year         = {2026},
+  doi          = {10.64898/2026.10.25.26366433}
+}
+
+% [REPO] research/ECG classification with CNN-VAE.pdf
+@misc{mehdi2026cnnvae,
+  author       = {Mehdi, Naqcho Ali and Drigh, Aamir Ali},
+  title        = {{ECG} Classification on {PTB-XL}: A Data-Centric Approach with Simplified {CNN-VAE}},
+  howpublished = {arXiv:2603.07558},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2603.07558}
+}
+
+% [REPO] ECGNet_High-Precision_ECG_Classification ... .pdf
+@article{abubakar2025ecgnet,
+  author  = {Abubakar, Muhammad and Raza, Ahsan and Nagra, Arfan Ali and others},
+  title   = {{ECGNet}: High-Precision {ECG} Classification Using Deep Learning and Advanced Activation Functions},
+  journal = {IEEE Access},
+  year    = {2025},
+  doi     = {10.1109/ACCESS.2025.3592240}
+}
+
+% [REPO] 1805.00794v2.pdf
+@inproceedings{kachuee2018heartbeat,
+  author    = {Kachuee, Mohammad and Fazeli, Shayan and Sarrafzadeh, Majid},
+  title     = {{ECG} Heartbeat Classification: A Deep Transferable Representation},
+  booktitle = {IEEE International Conference on Healthcare Informatics (ICHI)},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1805.00794}
+}
+
+% [REPO] 1-s2.0-S2590137026000324-main.pdf (journal pre-proof)
+@article{mohammed2026hybrid,
+  author  = {Mohammed, Ahmed Abed and Al-Sulami, Zainab Amin and others},
+  title   = {Enhanced Arrhythmia Diagnosis Using a Hybrid Deep Learning Model: A {CNN-LSTM-GRU} Approach on {ECG} Data},
+  journal = {Biosensors and Bioelectronics: X},
+  pages   = {100767},
+  year    = {2026},
+  doi     = {10.1016/j.biosx.2026.100767}
+}
+
+% ===================== 9. REVIEWS (from the repo) =====================
+% [REPO] review_paper/applsci-13-04964-v2.pdf
+@article{xiao2023review,
+  author  = {Xiao, Qiao and Lee, Khuan and Mokhtar, Siti Aisah and Ismail, Iskasymar and Md Pauzi, Ahmad Luqman bin and Zhang, Qiuxia and Lim, Poh Ying},
+  title   = {Deep Learning-Based {ECG} Arrhythmia Classification: A Systematic Review},
+  journal = {Applied Sciences},
+  volume  = {13},
+  number  = {8},
+  pages   = {4964},
+  year    = {2023},
+  doi     = {10.3390/app13084964}
+}
+
+% [REPO] review_paper/review_paper_2.pdf
+@misc{silva2025review,
+  author       = {Silva, Guilherme A. L. and Silva, Pedro H. L. and Moreira, Gladston J. P. and Freitas, Vander L. S. and Gertrudes, Jadson C. and Luz, Eduardo J. S.},
+  title        = {A Systematic Review of {ECG} Arrhythmia Classification: Adherence to Standards, Fair Evaluation, and Embedded Feasibility},
+  howpublished = {arXiv:2503.07276},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2503.07276}
+}

@@ -1,0 +1,706 @@
+\documentclass[serif, aspectratio=169]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{fourier}
+\usepackage{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{lipsum}
+\usepackage{xcolor}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+% \usepackage{graphicx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{subfigure}
+\usepackage{amsmath}
+\usepackage{longtable}
+\usepackage{etoolbox}
+\usepackage{lscape}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb,amsfonts}
+% \usepackage{graphicx}
+\usepackage{algpseudocode}
+\usepackage{textcomp}
+\usepackage{mathtools}
+\usepackage{adjustbox}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{bibentry}
+
+\author{Scholar Name: Devansh Vishwa \texorpdfstring{\\}{, }Registration No.: 2502010003 }
+\title{PhysioDKS-IncepSE: Physiology-Aware Deep Learning for Cross-Dataset 12-Lead ECG Classification with Explainable AI}
+
+\institute{
+	Supervisor: Dr. Amit Kumar Bairwa, Department of AIML \\
+	% Co-Supervisor: Dr. Roheet Bhatnagar, Associate Dean, FoSTA \\
+	\begin{figure}[htpb]
+		\begin{center}
+			\includegraphics[keepaspectratio, scale=0.2]{pic/MUJ.png}
+		\end{center}
+	\end{figure}
+	\textbf{Faculty of Science, Technology and Architecture} \\
+	\textbf{School of CSE, Department of CSE}\\
+	\textbf{Manipal University Jaipur, Rajasthan, India} \\ \vspace{5mm}
+	\textbf{November 2026}
+}
+\usepackage{HKUSTstyle}
+
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\definecolor{hkustyellow}{RGB}{167, 131, 55}
+\definecolor{hkustblue}{RGB}{0, 56, 116}
+\definecolor{hkustred}{RGB}{209, 51, 59}
+
+\lstset{
+	basicstyle=\ttfamily\small,
+	keywordstyle=\bfseries\color{deepblue},
+	emphstyle=\ttfamily\color{deepred},
+	stringstyle=\color{deepgreen},
+	numbers=left,
+	numberstyle=\small\color{halfgray},
+	rulesepcolor=\color{red!20!green!20!blue!20},
+	frame=shadowbox,
+}
+
+\begin{document}
+\justify
+
+% --- Title Slide ---
+\begin{frame}
+	\titlepage
+\end{frame}
+
+% --- Table of Contents ---
+\begin{frame}
+	\tableofcontents[sectionstyle=show,
+	subsectionstyle=show/shaded/hide,
+	subsubsectionstyle=show/shaded/hide]
+\end{frame}
+
+% =====================================================
+\section{Introduction}
+% =====================================================
+
+\begin{frame}{Introduction}
+	\frametitle<presentation>{Introduction: The 12-Lead ECG and its Importance}
+	\begin{columns}[c]
+	\begin{column}{0.62\textwidth}
+	\begin{itemize}
+		\item \textbf{What is an ECG \& Why is it so Important ?}
+		\begin{itemize}
+			\item An electrocardiogram (ECG) records the electrical activity of the heart through electrodes placed on the skin.
+			\item A 12-lead ECG views the same heartbeat from 12 angles: limb leads (I, II, III, aVR, aVL, aVF) and chest leads (V1--V6).
+			\item One heartbeat has three main waves: \textbf{P} (atria contract), \textbf{QRS} (ventricles contract, 80--120 ms) and \textbf{T} (ventricles relax).
+			\item Deep learning now reaches strong performance on large public ECG datasets such as PTB-XL \cite{wagner2020ptbxl, strodthoff2021benchmark, xiao2023review}.
+		\end{itemize}
+	\end{itemize}
+	\end{column}
+	\begin{column}{0.36\textwidth}
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{pqrs.jpg}
+    \caption{One heartbeat: P wave, QRS complex and T wave.}
+    \label{fig:pqrs}
+\end{figure}
+	\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Discussion}
+	\frametitle<presentation>{Discussion: Target Heart Conditions}
+	\begin{table}[h]
+		\centering
+		\caption{Nine target conditions shared by PTB-XL and Chapman-Shaoxing (PhysioNet/CinC 2021 scored classes \cite{reyna2022issues}).}
+		\renewcommand{\arraystretch}{1.1}
+		\resizebox{0.9\textwidth}{!}{
+		\begin{tabular}{|l|l|l|}
+			\hline
+			\textbf{Label} & \textbf{Full Form} & \textbf{ECG Signature} \\
+			\hline
+			NSR & Normal Sinus Rhythm & Regular rhythm, 60--100 bpm, P before every QRS \\
+			\hline
+			AFIB & Atrial Fibrillation & Irregular RR intervals, no P waves \\
+			\hline
+			AFL & Atrial Flutter & Regular saw-tooth flutter waves \\
+			\hline
+			RBBB & Right Bundle Branch Block & Wide QRS, rSR$'$ pattern in V1 \\
+			\hline
+			LBBB & Left Bundle Branch Block & Wide QRS, broad notched R in I/V6 \\
+			\hline
+			PAC & Premature Atrial Contraction & Early beat with abnormal P wave \\
+			\hline
+			PVC & Premature Ventricular Contraction & Early wide QRS without P wave \\
+			\hline
+			STach & Sinus Tachycardia & Sinus rhythm above 100 bpm \\
+			\hline
+			SBrady & Sinus Bradycardia & Sinus rhythm below 60 bpm \\
+			\hline
+		\end{tabular}
+		}
+	\end{table}
+\end{frame}
+
+% =====================================================
+\section{Problem Statement}
+% =====================================================
+
+\begin{frame}{Problem Statement}
+	\frametitle<presentation>{Problem Statement}
+	\begin{itemize}
+
+    \item \textbf{So, What's the problem ? }
+    \par
+    Deep learning models reach high accuracy on the hospital they were trained on, but lose accuracy in a new hospital.
+		\begin{itemize}
+			\item \textbf{Domain Shift :} Different ECG machines, filters, electrode placement and patients change the signal \cite{reyna2022issues}.
+			\item \textbf{Label Heterogeneity :} PTB-XL uses SCP-ECG codes while Chapman-Shaoxing uses SNOMED-CT codes \cite{wagner2020ptbxl, zheng2020chapman}.
+			\item \textbf{Class Imbalance :} One ECG can carry several labels, and some classes are rare (AFL: 59 training ECGs).
+		\end{itemize}
+	\end{itemize}
+    \begin{itemize}
+    \item \textbf{Where do existing studies lag ? }
+		\begin{itemize}
+			\item \textbf{In-Domain Testing:} Most PTB-XL studies test only on PTB-XL fold 10 \cite{strodthoff2021benchmark, mert2026multilabel}.
+			\item \textbf{Unequal Protocols:} Models are compared with different preprocessing, splits and tuning \cite{silva2025review}.
+			\item \textbf{Black-Box Decisions:} Few studies check whether the model looks at valid ECG waves \cite{maurer2026xgnn4mi}.
+		\end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+% =====================================================
+\section{Objective}
+% =====================================================
+
+\begin{frame}{Objective}
+	\frametitle<presentation>{Objectives}
+    \textbf{How do you intend to solve this problem ?}\par
+        Train on PTB-XL (Germany), test without any retraining on Chapman-Shaoxing (China),
+        and compare all models under one locked, leakage-free protocol.
+
+    \textbf{Objective:}
+    Design PhysioDKS-IncepSE, a physiology-tuned filter stage followed by an InceptionTime backbone with
+    Squeeze-and-Excitation attention, and explain its decisions. This has 3 sub-parts namely:
+
+		\begin{itemize}
+			\item \textbf{Fair Benchmark:} Four parameter-matched models trained with identical data, preprocessing, loss and thresholds.
+			\item \textbf{Zero-Shot Generalization:} Measure the drop from in-domain (PTB-XL) to external (Chapman) performance.
+			\item \textbf{Explainability:} 1D Grad-CAM, lead attention and quantitative saliency metrics.
+		\end{itemize}
+
+\end{frame}
+
+% =====================================================
+\section{Methodology}
+% =====================================================
+\begin{frame}{Model Architecture Design}
+	\frametitle<presentation>{Integrated Workflow Diagram}
+	\begin{figure}[htbp]
+    \centering
+    % PLACEHOLDER IMAGE: workflow_diagram.png
+    % Show: PTB-XL + Chapman -> identical preprocessing -> label harmonization -> folds 1-8 / 9 / 10 -> 4 models -> evaluation -> XAI
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{XAI_Cardio/workflow_diagram.png}
+    \caption{Cross-Dataset ECG Pipeline Overview.}
+    \label{fig:workflow_diagram}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Methodology: Architectural Design}
+	\frametitle<presentation>{Integrated Workflow}
+	\begin{itemize}
+		\item \textbf{Data Ingestion}
+		\begin{itemize}
+			\item PTB-XL: 21,837 ECGs at 100 Hz; Chapman-Shaoxing: 45,151 ECGs at 500 Hz, resampled to 100 Hz.
+		\end{itemize}
+
+		\item \textbf{Preprocessing (identical for both datasets)}
+		\begin{itemize}
+			\item 4th-order Butterworth bandpass filter (0.5--40 Hz, zero-phase) removes baseline wander and noise.
+			\item Per-record, per-lead z-score normalization.
+		\end{itemize}
+
+		\item\textbf{Label Harmonization \& Evaluation}
+        \begin{itemize}
+            \item SCP-ECG and SNOMED-CT codes mapped to 9 common classes \cite{reyna2022issues}.
+            \item Thresholds tuned only on PTB-XL fold 9; Chapman is never used for training or tuning.
+        \end{itemize}
+
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Compared Models}
+	\frametitle<presentation>{Compared Models}
+	\begin{itemize}
+
+		\item \textbf{Baseline}
+		\begin{itemize}
+			\item ResNet1D \cite{he2016resnet}: 1D residual CNN (0.55M parameters).
+		\end{itemize}
+
+		\item \textbf{Base Architecture \& Ablation}
+		\begin{itemize}
+			\item InceptionTime \cite{ismailfawaz2020inceptiontime}: parallel kernels 9/19/39 with residual links (0.47M).
+			\item IncepSE: InceptionTime + Squeeze-and-Excitation channel attention \cite{hu2020senet} (0.48M).
+		\end{itemize}
+
+		\item \textbf{Training (same for all models)}
+		\begin{itemize}
+			\item AdamW  \cite{loshchilov2019adamw} optimizer, one-cycle learning rate \cite{smith2019superconvergence}, binary cross-entropy loss, early stopping on fold-9 macro-AUC.
+		\end{itemize}
+	\end{itemize}
+    \begin{figure}[htbp]
+    \centering
+    % PLACEHOLDER IMAGE: learning_curves.png  (from notebook Cell 5.3)
+    \includegraphics[width=0.75\linewidth,height=0.3\textheight,keepaspectratio]{XAI_Cardio/fig05_learning_curves.png}
+    \caption{Training Loss and Validation Macro-AUC.}
+    \label{fig:learning_curves}
+\end{figure}
+
+\end{frame}
+
+\begin{frame}{PhysioDKS-IncepSE Model:}
+	\frametitle<presentation>{Proposed PhysioDKS-IncepSE Model}
+	\begin{itemize}
+		\item \textbf{Physiological Multi-Scale Filters :}
+		\begin{itemize}
+			\item Three per-lead filters of 50, 110 and 210 ms match the QRS complex, PR/QRS transitions and P/T waves.
+		\end{itemize}
+
+		\item \textbf{Dynamic Kernel Selection \& Normalization:}
+		\begin{itemize}
+			\item DKS soft attention \cite{li2019sknet} picks the filter mix per ECG; InstanceNorm \cite{ulyanov2016instancenorm, pan2018ibnnet} removes amplitude differences between hospitals.
+		\end{itemize}
+
+		\item \textbf{Decision Logic:}
+		\begin{itemize}
+			\item A Lead-SE gate weights the 12 leads, then the IncepSE backbone outputs 9 independent probabilities.
+		\end{itemize}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{PhysioDKS-IncepSE Architecture}
+	\frametitle<presentation>{PhysioDKS-IncepSE Architecture}
+    \begin{figure}
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{XAI_Cardio/physiodks_architecture.png}
+    \caption{PhysioDKS-IncepSE Architecture.}
+\end{figure}
+\end{frame}
+
+
+% =====================================================
+\section{Proposed Research Contributions}
+% =====================================================
+\begin{frame}{Literature Review: Existing Studies}
+    \frametitle<presentation>{Literature Review}
+
+    \begin{table}[h]
+        \centering
+        \caption{Literature Review}
+        \renewcommand{\arraystretch}{1.25}
+        \resizebox{\textwidth}{!}{
+        \begin{tabular}{|l|l|l|l|}
+            \hline
+            \textbf{Author(s)} &
+            \textbf{Data / Application} &
+            \textbf{Method} &
+            \textbf{Work / Contribution} \\
+            \hline
+
+            Wagner et al. \cite{wagner2020ptbxl}
+            & PTB-XL
+            & Dataset
+            & Public 12-lead dataset with patient-wise folds \\
+            \hline
+
+            Zheng et al. \cite{zheng2020chapman}
+            & Chapman-Shaoxing
+            & Dataset
+            & 12-lead arrhythmia database with SNOMED-CT labels \\
+            \hline
+
+            Strodthoff et al. \cite{strodthoff2021benchmark}
+            & PTB-XL benchmark
+            & xresnet1d101, inception1d
+            & Standard benchmark; macro-AUC 0.928 (super-diag.), 0.957 (rhythm) \\
+            \hline
+
+            Ismail Fawaz et al. \cite{ismailfawaz2020inceptiontime}
+            & Time-series archive
+            & InceptionTime
+            & Multi-scale Inception blocks for time series \\
+            \hline
+
+            Hu et al. \cite{hu2020senet}
+            & ImageNet
+            & SE blocks
+            & Channel attention by squeeze-and-excitation \\
+            \hline
+
+            Mehari \& Strodthoff \cite{mehari2022ssl}
+            & PTB-XL
+            & Self-supervised CPC
+            & Pre-training improves label efficiency \\
+            \hline
+
+            Zhou et al. \cite{zhou2024mtecg}
+            & 12-lead ECG
+            & Masked transformer
+            & Transformer pre-training for ECG \\
+            \hline
+
+            Maurer et al. \cite{maurer2026xgnn4mi}
+            & 12-lead ECG
+            & Graph neural network
+            & Explainable GNN for MI classification \\
+            \hline
+
+            Reyna et al. \cite{reyna2022issues}
+            & 7 ECG databases
+            & Challenge analysis
+            & Effect of heterogeneous labels and populations \\
+            \hline
+
+        \end{tabular}
+        }
+    \end{table}
+
+\end{frame}
+
+\begin{frame}{Research Contributions}
+	\frametitle<presentation>{Proposed Research Contributions}
+	The primary objective of this research is to develop a transparent, fair and cross-hospital ECG classification framework. The specific contributions of this work are as follows:
+
+	\begin{itemize}
+		\item \textbf{Locked Cross-Dataset Benchmark:} Four parameter-matched models trained on PTB-XL and tested zero-shot on 45,151 Chapman ECGs under one protocol.
+
+		\item \textbf{Physiology-Aware Front-End:} A per-lead filter stage tuned to ECG wave durations, with dynamic kernel selection and lead attention.
+
+		\item \textbf{Quantitative Explainability:} Lead-resolved Grad-CAM and saliency metrics that test whether the model looks at P, QRS and T waves.
+
+	\end{itemize}
+\end{frame}
+
+% =====================================================
+\section{Experimental Setup}
+% =====================================================
+\begin{frame}{Experimental Setup (1/3)}
+\frametitle{Dataset Specifications}
+
+\begin{itemize}
+    \item \textbf{PTB-XL (Training Domain):}
+    \begin{itemize}
+        \item \textbf{Source:} PTB, Germany (Schiller devices) \cite{wagner2020ptbxl}
+        \item\textbf{Volume:} 21,837 ECGs from 18,885 patients, 12 leads, 10 s, 100 Hz.
+        \item\textbf{Scope:} 9 harmonized rhythm and conduction classes.
+        \item\textbf{Split:} Folds 1--8 train (17,441), fold 9 validation (2,193), fold 10 test (2,203).
+    \end{itemize}
+    \item \textbf{Chapman-Shaoxing (External Domain):}
+    \begin{itemize}
+        \item\textbf{Source:} Chapman University \& Shaoxing People's Hospital, China \cite{zheng2020chapman}.
+        \item\textbf{Inputs:} 45,151 usable 12-lead ECGs at 500 Hz, resampled to 100 Hz.
+        \item\textbf{Classes:} Same 9 classes mapped from SNOMED-CT codes.
+        \item\textbf{Split:} Entire dataset used only as a zero-shot test set.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+\begin{frame}{Experimental Setup (2/3)}
+\frametitle{Label Distribution Shift }
+
+\begin{figure}[htbp]
+    \centering
+    % PLACEHOLDER IMAGE: label_shift.png  (from notebook Cell 2.3)
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{XAI_Cardio/fig02_label_prevalence_shift.png}
+    \caption{Label Prevalence in PTB-XL vs Chapman.}
+    \label{fig:label_shift}
+\end{figure}
+
+\end{frame}
+\begin{frame}{Experimental Setup (3/3)}
+\frametitle{Evaluation Metrics}
+
+\textbf{Primary Metrics:}
+\begin{itemize}
+    \item Macro-AUC (Area Under the ROC Curve)
+\end{itemize}
+\textbf{Secondary Metrics:}
+\begin{itemize}
+    \item Macro-F1, Sensitivity, Specificity
+    \item AUPRC (Area Under the Precision-Recall Curve)
+    \item $\Delta$AUC = AUC (PTB-XL) $-$ AUC (Chapman)
+\end{itemize}
+
+\textbf{Loss Function:}
+\begin{itemize}
+    \item Binary Cross Entropy Loss Function (multi-label)
+\end{itemize}
+
+\end{frame}
+% =====================================================
+\section{Results}
+% =====================================================
+
+\begin{frame}{Results: Model Performance Comparison}
+	\frametitle<presentation>{Performance Metrics: In-Domain vs Zero-Shot}
+
+	\begin{columns}[c] % [c] aligns content vertically in the center
+
+		% Left Column: AUC Table
+		\begin{column}{0.40\textwidth}
+			\begin{table}[h]
+				\centering
+				\caption{Macro-AUC [95\% CI]}
+				\renewcommand{\arraystretch}{1.2}
+				\resizebox{\textwidth}{!}{ % Resizes table to fit nicely in column
+				\begin{tabular}{|l|c|c|c|}
+					\hline
+					\textbf{Model} & \textbf{PTB-XL} & \textbf{Chapman} & \textbf{$\Delta$AUC} \\
+					\hline
+					ResNet1D & 0.961 & 0.880 & 0.082 \\
+					\hline
+					InceptionTime & 0.946 & 0.908 & 0.038 \\
+					\hline
+					IncepSE & 0.968 & 0.929 & 0.039 \\
+					\hline
+					\textbf{PhysioDKS-IncepSE} & \textbf{0.974} & \textbf{0.929} & 0.045 \\
+					\hline
+				\end{tabular}
+				}
+			\end{table}
+		\end{column}
+
+		% Right Column: Dumbbell Plot
+		\begin{column}{0.58\textwidth}
+			\begin{figure}[htbp]
+				\centering
+				% PLACEHOLDER IMAGE: benchmark_dumbbell.png  (from notebook Cell 6.5)
+				\includegraphics[width=\linewidth]{XAI_Cardio/fig06a_benchmark_dumbbell.png}
+				\caption{In-Domain vs Zero-Shot Macro-AUC}
+			\end{figure}
+		\end{column}
+
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Results: Model Performance Comparison}
+	\frametitle<presentation>{Performance Metrics: F1, Sensitivity and Specificity}
+
+	\begin{columns}[c] % [c] vertically centers the content in both columns
+
+		% Left Column: Threshold Metrics Table
+		\begin{column}{0.42\textwidth}
+			\begin{table}[h]
+				\centering
+				\caption{Threshold-Based Metrics (Chapman)}
+				\label{tab:threshold_metrics}
+				\renewcommand{\arraystretch}{1.2}
+				\resizebox{\textwidth}{!}{ % Automatically fits table to column width
+				\begin{tabular}{|l|c|c|c|}
+					\hline
+					\textbf{Model} & \textbf{F1} & \textbf{Sensitivity} & \textbf{Specificity} \\
+					\hline
+					ResNet1D & 0.439 & 0.571 & 0.921 \\
+					\hline
+					InceptionTime & 0.418 & 0.555 & 0.909 \\
+					\hline
+					IncepSE & 0.511 & 0.608 & 0.925 \\
+					\hline
+					PhysioDKS-IncepSE & 0.500 & 0.572 & 0.928 \\
+					\hline
+				\end{tabular}
+				}
+			\end{table}
+		\end{column}
+
+		% Right Column: Threshold Transfer Plot
+		\begin{column}{0.56\textwidth}
+			\begin{figure}[htbp]
+				\centering
+				% PLACEHOLDER IMAGE: threshold_transfer.png  (from notebook Cell 6.5)
+				\includegraphics[width=\linewidth]{XAI_Cardio/fig06d_threshold_transfer.png}
+				\caption{Fold-9 vs Oracle Thresholds on Chapman}
+			\end{figure}
+		\end{column}
+
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Results: Model Performance Comparison}
+	\frametitle<presentation>{Statistical Significance of the Proposed Model}
+
+	\begin{table}[h]
+		\centering
+		\caption{$\Delta$ Macro-AUC of PhysioDKS-IncepSE minus each model (paired bootstrap, 1000 resamples)}
+		\renewcommand{\arraystretch}{1.1} % Adds padding for readability
+		\resizebox{\textwidth}{!}{
+		\begin{tabular}{|l|l|l|l|}
+ \hline
+ \textbf{Comparison} & \textbf{PTB-XL Fold 10} & \textbf{Chapman} & \textbf{Generalization Gap} \\
+ \hline
+ vs ResNet1D & +0.013, $p<0.001$ & +0.050, $p<0.001$ & $-$0.037, $p<0.001$ \\
+ \hline
+ vs InceptionTime & +0.028, $p<0.001$ & +0.022, $p<0.001$ & +0.006, $p=0.33$ \\
+ \hline
+ vs IncepSE & +0.006, $p=0.24$ & +0.000, $p=0.91$ & +0.006, $p=0.25$ \\
+ \hline
+\end{tabular}
+		}
+	\end{table}
+\end{frame}
+
+\begin{frame}{Results: Model Performance Comparison}
+	\frametitle<presentation>{Performance Comparison with Existing Studies}
+
+	\begin{table}[h]
+		\centering
+		\caption{Preliminary experiments on the 5 PTB-XL diagnostic superclasses (fold 10)}
+		\renewcommand{\arraystretch}{1.1} % Adds padding for readability
+		\resizebox{\textwidth}{!}{
+		\begin{tabular}{|l|l|l|r|}
+ \hline
+ \textbf{Author(s)} & \textbf{Dataset} & \textbf{Method}   & \textbf{Macro-AUC} \\
+ \hline
+ Strodthoff et al. \cite{strodthoff2021benchmark} & PTB-XL super-diag. & xresnet1d101 & 0.928 \\
+ \hline
+ Our experiment & PTB-XL super-diag. & Baseline 1D-CNN & 0.916 \\
+ \hline
+ Our experiment & PTB-XL super-diag. & InceptionTime & 0.928 \\
+ \hline
+ Our experiment & PTB-XL super-diag. & SE-Inception & 0.930 \\
+ \hline
+ Our experiment & PTB-XL super-diag. & Inception + Transformer & 0.920 \\
+ \hline
+ Our experiment & PTB-XL super-diag. & Multimodal SE-Inception & 0.932 \\
+ \hline
+ \textbf{Proposed Model}  & PTB-XL rhythm9 (fold 10)  & PhysioDKS-IncepSE &  0.974 \\
+ \hline
+ \textbf{Proposed Model}  & Chapman rhythm9 (zero-shot)  & PhysioDKS-IncepSE &  0.929 \\
+ \hline
+
+\end{tabular}
+		}
+	\end{table}
+\end{frame}
+
+\begin{frame}{Results: Model Performance Comparison}
+	\frametitle<presentation>{Explainability: 1D Grad-CAM}
+	\begin{figure}[htbp]
+		\centering
+		% PLACEHOLDER IMAGE: gradcam_pvc.png  (from notebook Cell 7.2, Chapman JS12504, PVC)
+		\includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{XAI_Cardio/fig07a_gradcam_AFIB_JS07518.png}
+		\caption{Grad-CAM \cite{selvaraju2017gradcam} for AFIB (Chapman JS07518): ResNet1D vs PhysioDKS-IncepSE.}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Results: Model Performance Comparison}
+	\frametitle<presentation>{Explainability: Lead Importance}
+
+	\begin{columns}[c]
+
+		% Left Column: Saliency Table
+		\begin{column}{0.38\textwidth}
+			\begin{table}[h]
+				\centering
+				\caption{QRS Enrichment (above 1 = focus on QRS)}
+				\renewcommand{\arraystretch}{1.2}
+				\resizebox{\textwidth}{!}{
+				\begin{tabular}{|l|c|c|c|}
+					\hline
+					\textbf{Class} & \textbf{ResNet1D} & \textbf{Proposed} & \textbf{p} \\
+					\hline
+					RBBB & 1.42 & 1.46 & 0.006 \\
+					\hline
+					LBBB & 1.61 & 1.58 & 0.32 \\
+					\hline
+					PVC & 1.06 & 1.33 & $<$0.001 \\
+					\hline
+					AFIB & 1.10 & 0.89 & $<$0.001 \\
+					\hline
+				\end{tabular}
+				}
+			\end{table}
+		\end{column}
+
+		% Right Column: Lead Importance
+		\begin{column}{0.60\textwidth}
+			\begin{figure}[htbp]
+				\centering
+				% PLACEHOLDER IMAGE: lead_importance.png  (from notebook Cell 7.4)
+				\includegraphics[width=\linewidth]{XAI_Cardio/fig07b_lead_importance.png}
+				\caption{Lead-SE Gates and Lead-Resolved Grad-CAM}
+			\end{figure}
+		\end{column}
+
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Result Analysis}
+	\frametitle<presentation>{Result Analysis \& Inter-Model Comparison}
+    \begin{figure}[htbp]
+	\centering
+	% PLACEHOLDER IMAGE: per_class_auc.png  (from notebook Cell 6.5)
+ \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{XAI_Cardio/fig06b_per_class_auc.png}
+ \end{figure}
+	\begin{itemize}
+	    \item \textbf{Domain Shift:} ResNet1D shows the largest drop (0.082); Inception-based models drop only 0.038--0.045.
+	    \item \textbf{Honest Ablation:} PhysioDKS-IncepSE is not significantly better than IncepSE, so the gain comes from SE attention.
+	    \item \textbf{Threshold Transfer:} AUC transfers well, but fold-9 thresholds lower Chapman F1 from 0.669 (oracle thresholds) to 0.500.
+	\end{itemize}
+\end{frame}
+% =====================================================
+\section{Conclusion}
+% =====================================================
+
+
+\begin{frame}{Conclusion}
+	\frametitle<presentation>{Conclusion \& Future Directions}
+	\begin{itemize}
+    \item \textbf{Fair Cross-Dataset Benchmark:} Four parameter-matched models were trained on PTB-XL and tested zero-shot on 45,151 Chapman ECGs under one locked protocol.
+
+    \item \textbf{Best Performance:} PhysioDKS-IncepSE reached macro-AUC 0.974 in-domain and 0.929 zero-shot, significantly above ResNet1D and InceptionTime ($p<0.001$).
+
+    \item \textbf{Explainability:} The model focuses on the QRS complex for conduction and ectopic beats, on lead V1 for atrial fibrillation, and its filters stay in physiological frequency bands.
+
+    \item \textbf{Future Directions:} Multi-seed replication, component-wise ablation of the filter stage, and threshold calibration for new hospitals.
+\end{itemize}
+\end{frame}
+\begin{frame}{Limitations}
+	\frametitle<presentation>{Limitations}
+	\begin{itemize}
+    \item \textbf{Single Training Run:} Results come from one random seed; confidence intervals capture only test-set variation.
+
+    \item \textbf{Rare Classes:} Atrial flutter has only 59 training and 7 validation ECGs in PTB-XL, so its threshold and in-domain AUC are unreliable.
+
+    \item \textbf{Label Definitions:} The Chapman LBBB code also covers fascicular blocks, and the external set combines two hospitals (Chapman-Shaoxing and Ningbo).
+
+\end{itemize}
+\end{frame}
+
+% =====================================================
+\section*{References}
+% =====================================================
+
+\begin{frame}[allowframebreaks]
+	\frametitle<presentation>{References}
+	\bibliographystyle{ieeetr}
+	\bibliography{mybibfile.bib}
+\end{frame}
+
+% =====================================================
+% Thank You
+% =====================================================
+
+\begin{frame}\vspace{0.6in}
+	\centering
+	\fontfamily{cmtt}\fontsize{60 pt}{1}\textit{\textbf{Thank You !!}}\\ \vspace{1in}
+	\centering
+	\fontfamily{lmr}\fontsize{20 pt}{1}
+\end{frame}
+
+\end{document}
