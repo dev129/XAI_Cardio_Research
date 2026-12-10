@@ -119,3 +119,11 @@ Not "most accurate model". Claims:
 - Keep the user's personal details out of external requests.
 - Don't write the paper prose for the user: give structure, checks and LaTeX skeletons; numbers only from their CSVs.
 - Be token-efficient: the user dislikes unnecessary heavy work.
+
+## 9. New experiment (experiment/new-idea): `coding/ptbxl_s4d_labelshift.py`
+- Single script, same locked protocol + same cache files as the notebook.
+- Models: IncepSE (reference) | S4D (bidirectional diagonal SSM) | PhysioDKS-S4D (DKS front-end + S4D).
+- Label-free label-shift adaptation on Chapman: vector-scaling calibration (fold 9) -> EM target-prior
+  estimation (Saerens 2002) -> plug-in expected-F1 thresholds. Compared with the source-threshold (0.500)
+  and oracle (0.669) regimes. Tables: benchmark, threshold_regimes, prior_estimation, significance.
+- Not yet run on real data (no torch/data in the cloud container); numpy simulation of the EM part checked.
