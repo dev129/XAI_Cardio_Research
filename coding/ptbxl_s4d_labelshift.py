@@ -103,6 +103,7 @@ class Config:
     use_amp: bool = True
     num_workers: int = 0
     force_retrain: bool = False
+    time_budget_h: Optional[float] = None            # stop training new epochs after this many hours (Kaggle 12 h limit)
     # models
     models: Tuple[str, ...] = ('IncepSE', 'S4D', 'PhysioDKS-S4D')
     reference_model: str = 'IncepSE'
@@ -125,40 +126,8 @@ class Config:
         return self.fs * self.duration_s
 
 
-def parse_args() -> Config:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--ptbxl', type=Path)
-    ap.add_argument('--chapman', type=Path)
-    ap.add_argument('--cache_dir', type=Path)
-    ap.add_argument('--run_dir', type=Path)
-    ap.add_argument('--models', nargs='+', choices=list(MODEL_REGISTRY))
-    ap.add_argument('--seeds', nargs='+', type=int)
-    ap.add_argument('--epochs', type=int)
-    ap.add_argument('--batch_size', type=int)
-    ap.add_argument('--n_boot', type=int)
-    ap.add_argument('--force_retrain', action='store_true')
-    ap.add_argument('--smoke', action='store_true', help='tiny real-data subset, 2 epochs (numbers meaningless)')
-    ap.add_argument('--synthetic', action='store_true', help='no data needed; end-to-end self-test with planted label shift')
-    a = ap.parse_args()
-    cfg = Config()
-    for k_arg, k_cfg in [('ptbxl', 'ptbxl_path'), ('chapman', 'chapman_path'), ('cache_dir', 'cache_dir'),
-                         ('run_dir', 'run_dir'), ('epochs', 'epochs'), ('batch_size', 'batch_size'), ('n_boot', 'n_boot')]:
-        if getattr(a, k_arg) is not None:
-            setattr(cfg, k_cfg, getattr(a, k_arg))
-    if a.models:
-        cfg.models = tuple(a.models)
-    if a.seeds:
-        cfg.seeds = tuple(a.seeds)
-    cfg.force_retrain = a.force_retrain
-    if a.synthetic or a.smoke:
-        cfg.mode = 'synthetic' if a.synthetic else 'smoke'
-        cfg.epochs = a.epochs or 3
-        cfg.patience, cfg.n_boot = 3, (a.n_boot or 100)
-        cfg.min_pos = {'train': 1, 'val': 1, 'test': 1, 'ext': 1}
-    return cfg
-
-
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+START_TIME = time.time()
 
 
 def seed_everything(seed: int) -> None:
@@ -264,6 +233,25 @@ def load_chapman_metadata(cfg: Config) -> pd.DataFrame:
     return df
 
 
+def read_wfdb_format16(rec: Path) -> Tuple[np.ndarray, List[str]]:
+    """Minimal WFDB reader for single-file format-16 records (all PTB-XL records). Used when the `wfdb`
+    package is not installed (e.g. Kaggle with internet off). Returns ([12, T] in mV, lead names)."""
+    m = parse_wfdb_header(Path(str(rec) + '.hea'))
+    raw = np.fromfile(str(rec) + '.dat', dtype='<i2').reshape(-1, m['n_sig']).T.astype(np.float32)
+    g = np.array(m['gains'].split(';'), np.float32)[:, None]
+    b = np.array(m['baselines'].split(';'), np.float32)[:, None]
+    return (raw - b) / g, m['leads'].split(';')
+
+
+def read_ptbxl_record(rec: Path) -> Tuple[np.ndarray, List[str]]:
+    try:
+        import wfdb
+    except ImportError:
+        return read_wfdb_format16(rec)
+    sig, fields = wfdb.rdsamp(str(rec))
+    return sig.T.astype(np.float32), list(fields['sig_name'])
+
+
 class Preprocessor:
     def __init__(self, cfg: Config):
         self.cfg = cfg
@@ -302,7 +290,6 @@ class Preprocessor:
                                          shape=(n, self.cfg.n_leads, self.cfg.n_samples))
 
     def ptbxl(self, db: pd.DataFrame) -> Tuple[np.ndarray, np.ndarray]:
-        import wfdb
         cfg = self.cfg
         x_file, q_file = cfg.cache_dir / f'ptbxl_X_{self.tag}.npy', cfg.cache_dir / f'ptbxl_quality_{self.tag}.csv'
         if x_file.exists() and q_file.exists():
@@ -319,8 +306,8 @@ class Preprocessor:
             chunk = files[s:s + 512]
             raw = np.zeros((len(chunk), cfg.n_leads, cfg.n_samples), np.float32)
             for j, fn in enumerate(chunk):
-                sig, fields = wfdb.rdsamp(str(cfg.ptbxl_path / fn))
-                sig = self.reorder(sig.T.astype(np.float32), fields['sig_name'])
+                sig, names = read_ptbxl_record(cfg.ptbxl_path / fn)
+                sig = self.reorder(sig, names)
                 if sig.shape[-1] != cfg.n_samples:
                     sig = self.resample_fft(sig, cfg.n_samples)
                 finite[s + j] = np.isfinite(sig).all()
@@ -776,6 +763,9 @@ def train_one(cfg: Config, name: str, seed: int, data: Data, run_dir: Path) -> n
         if bad >= cfg.patience:
             print(f'  early stop (patience {cfg.patience})')
             break
+        if cfg.time_budget_h is not None and (time.time() - START_TIME) / 3600 > cfg.time_budget_h:
+            print(f'  TIME BUDGET {cfg.time_budget_h} h reached -> stopping; best checkpoint so far is kept')
+            break
     pd.DataFrame(hist).to_csv(rd / 'history.csv', index=False)
     model.load_state_dict(torch.load(ckpt, map_location=DEVICE)['model_state'])
     return model.eval()
@@ -894,6 +884,39 @@ def paired_bootstrap(y, p_a, p_b, n_boot, seed) -> Tuple[float, float, float, fl
 # =====================================================================================================
 # 7. Main
 # =====================================================================================================
+def parse_args() -> Config:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--ptbxl', type=Path)
+    ap.add_argument('--chapman', type=Path)
+    ap.add_argument('--cache_dir', type=Path)
+    ap.add_argument('--run_dir', type=Path)
+    ap.add_argument('--models', nargs='+', choices=list(MODEL_REGISTRY))
+    ap.add_argument('--seeds', nargs='+', type=int)
+    ap.add_argument('--epochs', type=int)
+    ap.add_argument('--batch_size', type=int)
+    ap.add_argument('--n_boot', type=int)
+    ap.add_argument('--force_retrain', action='store_true')
+    ap.add_argument('--smoke', action='store_true', help='tiny real-data subset, 2 epochs (numbers meaningless)')
+    ap.add_argument('--synthetic', action='store_true', help='no data needed; end-to-end self-test with planted label shift')
+    a = ap.parse_args()
+    cfg = Config()
+    for k_arg, k_cfg in [('ptbxl', 'ptbxl_path'), ('chapman', 'chapman_path'), ('cache_dir', 'cache_dir'),
+                         ('run_dir', 'run_dir'), ('epochs', 'epochs'), ('batch_size', 'batch_size'), ('n_boot', 'n_boot')]:
+        if getattr(a, k_arg) is not None:
+            setattr(cfg, k_cfg, getattr(a, k_arg))
+    if a.models:
+        cfg.models = tuple(a.models)
+    if a.seeds:
+        cfg.seeds = tuple(a.seeds)
+    cfg.force_retrain = a.force_retrain
+    if a.synthetic or a.smoke:
+        cfg.mode = 'synthetic' if a.synthetic else 'smoke'
+        cfg.epochs = a.epochs or 3
+        cfg.patience, cfg.n_boot = 3, (a.n_boot or 100)
+        cfg.min_pos = {'train': 1, 'val': 1, 'test': 1, 'ext': 1}
+    return cfg
+
+
 def main():
     cfg = parse_args()
     run_dir = cfg.run_dir / 'rhythm9' / cfg.mode
