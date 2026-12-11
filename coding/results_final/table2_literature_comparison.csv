@@ -1,0 +1,17 @@
+Method,Source,Macro-AUROC,Note
+Wavelet + NN,"Strodthoff et al., IEEE JBHI 2021",0.874,feature-based
+CWT-ViT-KAN,"Mert et al., arXiv 2609.12803 (2026)",0.874,
+xLSTM,"Mert et al., arXiv 2609.12803 (2026)",0.91,
+inception1d,"Strodthoff et al., IEEE JBHI 2021",0.921,
+lstm_bidir,"Strodthoff et al., IEEE JBHI 2021",0.921,
+1D-ResNet18,"Mert et al., arXiv 2609.12803 (2026)",0.922,
+Bidirectional Mamba,"Mert et al., arXiv 2609.12803 (2026)",0.923,
+fcn_wang,"Strodthoff et al., IEEE JBHI 2021",0.925,
+lstm,"Strodthoff et al., IEEE JBHI 2021",0.927,
+xresnet1d101,"Strodthoff et al., IEEE JBHI 2021",0.928,
+ECGFounder (fine-tuned),"Mert et al., arXiv 2609.12803 (2026)",0.93,"foundation model, pretrained on 10M+ ECGs"
+resnet1d_wang,"Strodthoff et al., IEEE JBHI 2021",0.93,best single model in benchmark
+MorphoWaveNet-v1 (ours),This work,0.9318,"0.56M params, no pretraining, single model"
+MorphoWaveNet-v2 (ours),This work,0.9334,"0.72M params, no pretraining, single model"
+Ensemble of all models,"Strodthoff et al., IEEE JBHI 2021",0.934,ensemble
+Stacking ensemble (5 models),"Mert et al., arXiv 2609.12803 (2026)",0.936,ensemble incl. ECGFounder

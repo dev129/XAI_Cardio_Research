@@ -1,0 +1,190 @@
+{
+ "ptbxl_test": [
+  {
+   "Model": "Simple 1D-CNN",
+   "Params": 38821,
+   "Macro-AUROC": 0.9188592099784593,
+   "AUROC 95% CI": "[0.9110, 0.9260]",
+   "Macro-AUPRC": 0.8052653393057533,
+   "Macro-F1": 0.7421665938406699,
+   "F1 95% CI": "[0.7265, 0.7571]"
+  },
+  {
+   "Model": "Inception1D",
+   "Params": 473989,
+   "Macro-AUROC": 0.9277489262048416,
+   "AUROC 95% CI": "[0.9204, 0.9342]",
+   "Macro-AUPRC": 0.8256982350553921,
+   "Macro-F1": 0.7466874714184294,
+   "F1 95% CI": "[0.7324, 0.7600]"
+  },
+  {
+   "Model": "SE-Inception1D",
+   "Params": 498565,
+   "Macro-AUROC": 0.9297737007855599,
+   "AUROC 95% CI": "[0.9228, 0.9361]",
+   "Macro-AUPRC": 0.8234220478007035,
+   "Macro-F1": 0.7466029187769069,
+   "F1 95% CI": "[0.7309, 0.7623]"
+  },
+  {
+   "Model": "SE-Temporal-Inception1D",
+   "Params": 506886,
+   "Macro-AUROC": 0.9260695581428585,
+   "AUROC 95% CI": "[0.9188, 0.9324]",
+   "Macro-AUPRC": 0.8097438142472366,
+   "Macro-F1": 0.7463986810478916,
+   "F1 95% CI": "[0.7313, 0.7599]"
+  },
+  {
+   "Model": "Inception+Transformer",
+   "Params": 491141,
+   "Macro-AUROC": 0.9051325607981486,
+   "AUROC 95% CI": "[0.8972, 0.9120]",
+   "Macro-AUPRC": 0.7698637608982202,
+   "Macro-F1": 0.704524498626194,
+   "F1 95% CI": "[0.6902, 0.7186]"
+  },
+  {
+   "Model": "MorphoWaveNet-v1 (ours)",
+   "Params": 560925,
+   "Macro-AUROC": 0.931847145719874,
+   "AUROC 95% CI": "[0.9244, 0.9379]",
+   "Macro-AUPRC": 0.8318860467025582,
+   "Macro-F1": 0.7627754997127889,
+   "F1 95% CI": "[0.7475, 0.7767]"
+  },
+  {
+   "Model": "MorphoWaveNet-v2 (ours)",
+   "Params": 715625,
+   "Macro-AUROC": 0.9334433401434696,
+   "AUROC 95% CI": "[0.9260, 0.9395]",
+   "Macro-AUPRC": 0.837291737262691,
+   "Macro-F1": 0.7642399972314292,
+   "F1 95% CI": "[0.7497, 0.7786]"
+  }
+ ],
+ "chapman": [
+  {
+   "Model": "Simple 1D-CNN",
+   "Params": 38821,
+   "Macro-AUROC": 0.8793737634042103,
+   "AUROC 95% CI": "[0.8732, 0.8848]",
+   "Macro-AUPRC": 0.5358227379617202,
+   "Macro-F1": 0.4748495514479848,
+   "F1 95% CI": "[0.4698, 0.4803]",
+   "PTB-XL AUROC": 0.9188592099784593,
+   "Drop (PTB\u2192Chapman)": 0.03948544657424902
+  },
+  {
+   "Model": "Inception1D",
+   "Params": 473989,
+   "Macro-AUROC": 0.8841515976704633,
+   "AUROC 95% CI": "[0.8781, 0.8896]",
+   "Macro-AUPRC": 0.5273279864965539,
+   "Macro-F1": 0.47114071280581216,
+   "F1 95% CI": "[0.4664, 0.4759]",
+   "PTB-XL AUROC": 0.9277489262048416,
+   "Drop (PTB\u2192Chapman)": 0.043597328534378366
+  },
+  {
+   "Model": "SE-Inception1D",
+   "Params": 498565,
+   "Macro-AUROC": 0.8829129602242938,
+   "AUROC 95% CI": "[0.8773, 0.8880]",
+   "Macro-AUPRC": 0.524887562897982,
+   "Macro-F1": 0.4801367362489245,
+   "F1 95% CI": "[0.4746, 0.4856]",
+   "PTB-XL AUROC": 0.9297737007855599,
+   "Drop (PTB\u2192Chapman)": 0.0468607405612661
+  },
+  {
+   "Model": "SE-Temporal-Inception1D",
+   "Params": 506886,
+   "Macro-AUROC": 0.8867161309425418,
+   "AUROC 95% CI": "[0.8794, 0.8929]",
+   "Macro-AUPRC": 0.537204096373827,
+   "Macro-F1": 0.4749322120110763,
+   "F1 95% CI": "[0.4700, 0.4796]",
+   "PTB-XL AUROC": 0.9260695581428585,
+   "Drop (PTB\u2192Chapman)": 0.03935342720031676
+  },
+  {
+   "Model": "Inception+Transformer",
+   "Params": 491141,
+   "Macro-AUROC": 0.8706412522993471,
+   "AUROC 95% CI": "[0.8635, 0.8773]",
+   "Macro-AUPRC": 0.5201521621345038,
+   "Macro-F1": 0.45390605618034174,
+   "F1 95% CI": "[0.4493, 0.4582]",
+   "PTB-XL AUROC": 0.9051325607981486,
+   "Drop (PTB\u2192Chapman)": 0.034491308498801554
+  },
+  {
+   "Model": "MorphoWaveNet-v1 (ours)",
+   "Params": 560925,
+   "Macro-AUROC": 0.882637437501225,
+   "AUROC 95% CI": "[0.8768, 0.8881]",
+   "Macro-AUPRC": 0.521915201208461,
+   "Macro-F1": 0.47093275714685967,
+   "F1 95% CI": "[0.4660, 0.4759]",
+   "PTB-XL AUROC": 0.931847145719874,
+   "Drop (PTB\u2192Chapman)": 0.049209708218649006
+  },
+  {
+   "Model": "MorphoWaveNet-v2 (ours)",
+   "Params": 715625,
+   "Macro-AUROC": 0.8813165861340095,
+   "AUROC 95% CI": "[0.8753, 0.8874]",
+   "Macro-AUPRC": 0.5262266670315862,
+   "Macro-F1": 0.4701296855409872,
+   "F1 95% CI": "[0.4652, 0.4751]",
+   "PTB-XL AUROC": 0.9334433401434696,
+   "Drop (PTB\u2192Chapman)": 0.0521267540094601
+  }
+ ],
+ "significance_ptbxl": [
+  {
+   "Proposed vs": "Simple 1D-CNN",
+   "\u0394AUROC": 0.0146,
+   "95% CI": "[+0.0104, +0.0188]",
+   "p-value": 0.001,
+   "Significant (p<0.05)?": "YES"
+  },
+  {
+   "Proposed vs": "Inception1D",
+   "\u0394AUROC": 0.0056,
+   "95% CI": "[+0.0021, +0.0091]",
+   "p-value": 0.004,
+   "Significant (p<0.05)?": "YES"
+  },
+  {
+   "Proposed vs": "SE-Inception1D",
+   "\u0394AUROC": 0.0036,
+   "95% CI": "[-0.0004, +0.0074]",
+   "p-value": 0.092,
+   "Significant (p<0.05)?": "no"
+  },
+  {
+   "Proposed vs": "SE-Temporal-Inception1D",
+   "\u0394AUROC": 0.0074,
+   "95% CI": "[+0.0038, +0.0109]",
+   "p-value": 0.001,
+   "Significant (p<0.05)?": "YES"
+  },
+  {
+   "Proposed vs": "Inception+Transformer",
+   "\u0394AUROC": 0.0282,
+   "95% CI": "[+0.0230, +0.0331]",
+   "p-value": 0.001,
+   "Significant (p<0.05)?": "YES"
+  },
+  {
+   "Proposed vs": "MorphoWaveNet-v1 (ours)",
+   "\u0394AUROC": 0.0017,
+   "95% CI": "[-0.0011, +0.0043]",
+   "p-value": 0.226,
+   "Significant (p<0.05)?": "no"
+  }
+ ]
+}

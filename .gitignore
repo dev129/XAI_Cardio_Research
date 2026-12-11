@@ -16,6 +16,9 @@ processed_data
 processed_chapman
 ptbxl_cache
 ptbxl_runs
+coding/physiodks_runs
+coding/physiodks_cache
+
 
 # Distribution / packaging
 .Python

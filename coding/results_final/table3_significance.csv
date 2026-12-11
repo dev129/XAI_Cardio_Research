@@ -1,0 +1,7 @@
+Proposed vs,ΔAUROC,95% CI,p-value,Significant (p<0.05)?
+Simple 1D-CNN,0.0146,"[+0.0104, +0.0188]",0.001,YES
+Inception1D,0.0056,"[+0.0021, +0.0091]",0.004,YES
+SE-Inception1D,0.0036,"[-0.0004, +0.0074]",0.092,no
+SE-Temporal-Inception1D,0.0074,"[+0.0038, +0.0109]",0.001,YES
+Inception+Transformer,0.0282,"[+0.0230, +0.0331]",0.001,YES
+MorphoWaveNet-v1 (ours),0.0017,"[-0.0011, +0.0043]",0.226,no

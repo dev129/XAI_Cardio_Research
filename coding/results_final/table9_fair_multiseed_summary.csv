@@ -1,0 +1,5 @@
+,PTB-XL AUROC,PTB-XL AUROC,Chapman AUROC,Chapman AUROC
+,mean,std,mean,std
+Model,,,,
+Inception1D_same_recipe,0.93,0.0002,0.8857,0.001
+MorphoWaveNet-v2,0.9332,0.0008,0.8871,0.0022
